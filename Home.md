@@ -45,7 +45,7 @@ Like the version of the init function above, this one is for working from a sing
 This third version of the init method is for working with compressed data coming from a file system. The open callback will be called first and if successful, the file header and optional palette will be read by calling the read callback. Once decoding begins, period calls to the read callback function will occur to refill the internal file buffer. Successful initialization will return a SLIC_SUCCESS return code. After successfully calling this method, you can query the size and pixel type of the image.<br>
 <br>
 **int decode(uint8_t *pOut, int iOutSize)**<br>
-Decode iOutSize (pixel count) into the provided buffer. This function can request 1 or more pixels at a time. If requesting more pixels than are available, it will provide only the amount actually available and not return an error. When the last pixel is requested, it will return SLIC_DONE otherwise SLIC_SUCCESS.<br>
+Decode iOutSize (pixel count) into the provided buffer. This function can request 1 or more pixels at a time. If requesting more pixels than are available, it will provide only the amount actually available and not return an error. **Note** When working with 24-bpp images, allow 3 extra bytes in the output buffer since output pixels can be written 32-bits at a time even when decoding a 24-bpp image. This is to reduce CPU cycles doing extra comparisons. When the last pixel is requested, it will return SLIC_DONE otherwise SLIC_SUCCESS.<br>
 <br>
 **int get_width()**<br>
 Returns the width of the image (after calling one of the init_decode methods).<br>
